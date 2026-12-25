@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cơm trộn Sushi — Danh sách nguyên liệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F1F0EC;
+      --ink: #22211F;
+      --muted: #78746C;
+      --seal: #A62C24;
+      --line: #DFDDD6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 20px 110px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+    .seal-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--seal);
+      border-radius: 4px;
+      color: var(--seal);
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.04em;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .group-head {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 14px 0 6px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.045);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.45;
+    }
+    .item input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--seal);
+      flex-shrink: 0;
+    }
+    .item input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .empty {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 16px 0;
+    }
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(241, 240, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .dock-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      padding: 13px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--seal);
+      border-color: var(--seal);
+      color: #FAF9F6;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <div class="kicker">Sổ Tay Nấu Ăn Gia Đình · Nguyên liệu</div>
+        <h1>Cơm trộn Sushi</h1>
+      </div>
+      <div class="seal-badge">18</div>
+    </header>
+
+    <section class="list">
+      <label class="item" for="i1"><input type="checkbox" id="i1" data-key="018-1" /><span>1 kg gạo Sushi</span></label><label class="item" for="i2"><input type="checkbox" id="i2" data-key="018-2" /><span>250 ml giấm Sushi</span></label><label class="item" for="i3"><input type="checkbox" id="i3" data-key="018-3" /><span>1 lít nước</span></label>
+    </section>
+
+    <a class="back" href="../index.html">← Tất cả 70 công thức</a>
+  </main>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <button class="btn btn-primary" id="btn-share" type="button">Lưu vào Ghi chú</button>
+      <button class="btn" id="btn-copy" type="button">Sao chép danh sách</button>
+    </div>
+  </div>
+
+  <script>
+    const SHARE_TITLE = "Cơm trộn Sushi";
+    const SHARE_TEXT = "Cơm trộn Sushi\n\n☐ 1 kg gạo Sushi\n☐ 250 ml giấm Sushi\n☐ 1 lít nước";
+
+    // Persist checkmarks in localStorage
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      const k = 'vk_' + cb.dataset.key;
+      cb.checked = localStorage.getItem(k) === '1';
+      cb.addEventListener('change', () => localStorage.setItem(k, cb.checked ? '1' : '0'));
+    });
+
+    const btnShare = document.getElementById('btn-share');
+    const btnCopy = document.getElementById('btn-copy');
+
+    async function copyList() {
+      try {
+        await navigator.clipboard.writeText(SHARE_TEXT);
+        btnCopy.textContent = 'Đã sao chép ✓';
+        setTimeout(() => (btnCopy.textContent = 'Sao chép danh sách'), 2000);
+      } catch (e) {
+        prompt('Sao chép danh sách:', SHARE_TEXT);
+      }
+    }
+
+    btnCopy.addEventListener('click', copyList);
+
+    btnShare.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT });
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
+      }
+      await copyList();
+      btnShare.textContent = 'Đã chép – dán vào Ghi chú ✓';
+      setTimeout(() => (btnShare.textContent = 'Lưu vào Ghi chú'), 2500);
+    });
+  </script>
+</body>
+</html>
